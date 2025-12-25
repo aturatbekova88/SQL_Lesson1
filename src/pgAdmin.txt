@@ -1,0 +1,49 @@
+create table categories(id serial primary key, name varchar);
+
+create table products (id serial primary key, name varchar,price int,category_id int references categories(id));
+
+create table suppliers (id serial primary key,name varchar,phone varchar);
+
+create table product_suppliers (id serial primary key,product_id int references products(id),supplier_id int references suppliers(id));
+
+create table orders (id serial primary key,user_id int references users(id),order_date date);
+
+create table order_items (id serial primary key,order_id int references orders(id),product_id int references products(id),quantity int);
+
+create table deliveries (id serial primary key,order_id int references orders(id),delivery_date date,status varchar);
+
+create table warehouses (id serial primary key,location varchar);
+
+create table stock (id serial primary key,product_id int references products(id),warehouse_id int references warehouses(id),quantity int);
+
+create table discounts (id serial primary key,product_id int references products(id),percent int);
+
+insert into categories
+values(1, 'Books'),(2, 'Electronics');
+
+insert into products
+values(1, 'Java Book', 1200, 1),(2, 'Laptop', 55000, 2);
+
+insert into suppliers
+values(1, 'Tech KG', '+996555111222'),(2, 'Book World', '+996555333444');
+
+insert into product_suppliers
+values(1, 1, 2),(2, 2, 1);
+
+insert into orders
+values(1, 1, '2025-02-10');
+
+insert into order_items
+values(1, 1, 1, 2),(2, 1, 2, 1);
+
+insert into deliveries
+values(1, 1, '2025-02-12', 'DELIVERED');
+
+insert into warehouses
+values(1, 'Bishkek'),(2, 'Osh');
+
+insert into stock
+values(1, 1, 1, 50),(2, 2, 2, 10);
+
+insert into discounts
+values(1, 1, 10),(2, 2, 5);

@@ -1,0 +1,53 @@
+Server [localhost]:
+Database [postgres]:
+Port [5432]:
+Username [postgres]:
+Password for user postgres:
+
+psql (18.1)
+WARNING: Console code page (866) differs from Windows code page (1251)
+         8-bit characters might not work correctly. See psql reference
+         page "Notes for Windows users" for details.
+Type "help" for help.
+
+postgres=# create table patients(id serial primary key, full_name varchar not null, birth_date date, phone varchar);
+CREATE TABLE
+    postgres=# create table doctors(id serial primary key, doctor_name varchar not null, specialization varchar not null);
+CREATE TABLE
+    postgres=# create table departments(id serial primary key,department_name varchar not null);
+CREATE TABLE
+    postgres=# create table rooms(id serial primary key, department_id int references departments(id),room_number varchar not null);
+CREATE TABLE
+    postgres=# create table appointments(id serial primary key, patient_id int references patients(id), doctor_id int references doctors(id), appointment_time timestamp not null, status varchar not null);
+CREATE TABLE
+    postgres=# create table diagnoses(id serial primary key, patient_id int references patients(id), doctor_id int references doctors(id), description text, diagnosis_date date);
+CREATE TABLE
+    postgres=# create table medicines(id serial primary key, name varchar not null, price numeric);
+CREATE TABLE
+    postgres=# create table prescriptions(id serial primary key, diagnosis_id int references diagnoses(id), medicine_id int references medicines(id), dosage varchar not null);
+CREATE TABLE
+    postgres=# create table invoices(id serial primary key, patient_id int references patients(id), total_amount int, invoice_date date);
+CREATE TABLE
+    postgres=# create table nurses(id serial primary key, first_name varchar not null, last_name varchar not null, department_id int references departments(id));
+CREATE TABLE                                                  ^
+postgres=#  insert into patients(full_name, birth_date, phone) values('Aibek Sadykov','2000-05-12','+996700111222'),('Elina Turgunova','1998-11-03','+996500333444');
+INSERT 0 2
+postgres=# insert into doctors(doctor_name, specialization) values('Bakyt Usubaliev', 'Cardiologist'), ('Aizada Omurzakova', 'Therapist');
+INSERT 0 2
+postgres=# insert into departments(department_name) values('Cardiology'), ('Therapy');
+INSERT 0 2
+postgres=# insert into rooms(department_id, room_number) values(1, '101'), (2, '202');
+INSERT 0 2
+postgres=# insert into appointments(patient_id, doctor_id, appointment_time, status) values(1, 1, '2025-02-10 10:00', 'COMPLETED'),(2, 2, '2025-02-11 14:30', 'SCHEDULED');
+INSERT 0 2
+postgres=# insert into diagnoses(patient_id, doctor_id, description, diagnosis_date) values(1, 1, 'High blood pressure', '2025-02-10'), (2, 2, 'Seasonal flu', '2025-02-11');
+INSERT 0 2
+postgres=# insert into medicines(name, price) values('Aspirin', 150), ('Paracetamol', 100);
+INSERT 0 2
+postgres=# insert into prescriptions(diagnosis_id, medicine_id, dosage) values(1, 1, '1 tablet per day'), (2, 2, '2 tablets per day');
+INSERT 0 2
+postgres=# insert into invoices(patient_id, total_amount, invoice_date) values(1, 1200, '2025-02-10'), (2, 800, '2025-02-11');
+INSERT 0 2                                              ^
+postgres=# insert into nurses(first_name, last_name, department_id) values('Nurgul', 'Asanova', 1), ('Altynai', 'Ismailova', 2);
+INSERT 0 2
+postgres=#
